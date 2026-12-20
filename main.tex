@@ -1,0 +1,568 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\BM}{d_{\mathrm{BM}}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\SEP}{\operatorname{SEP}}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={Optimal linear distortion of l1 in Schatten classes in every dimension}}
+\title{Optimal linear distortion of \texorpdfstring{$\ell_1$}{l1} in Schatten classes\\
+in every dimension}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We determine, up to universal constants, the least distortion of a
+linear embedding of $\ell_1^m$ into the real Schatten class $S_p^n$
+for $1\le p\le2$ and $1\le m\le n^2$.
+For $m$ a fixed proportion of $n^2$ strictly between zero and one,
+the order is $n^{3/2-1/p}$. This disproves Naor's Conjecture~72
+for $1\le p<2$ and all proportions strictly between zero and one.
+For $n^2/2\le m\le n^2$ we obtain the order
+$n/(1+n^{1/p-3/2}\sqrt{n^2-m})$ with absolute constants.
+The upper bound follows by imposing independent Gaussian constraints
+on each row. The lower bound near full dimension comes from
+projecting a random rank-one matrix onto the image of the embedding.
+We also give an explicit construction at $p=1$ in half the
+ambient dimension. This second proof of the negative answer is
+formalized in Lean~4.
+\end{abstract}
+
+\section{The distortion formula}
+
+Let $S_p^n$ be the real $n\times n$ matrices with the $\ell_p$ norm
+of their singular values. For $1\le m\le n^2$ define
+\[
+ D_p(m,n)=
+ \inf_{\substack{X\subseteq S_p^n\\\dim X=m}}\BM(\ell_1^m,X),
+ \qquad
+ \BM(E,F)=\inf_{T:E\to F}\n{T}\n{T^{-1}},
+\]
+where $X$ ranges over linear subspaces and $T$ over linear
+bijections. We write $\n{\cdot}_F$ for the Frobenius norm and
+$\n{\cdot}_{\op}$ for the Euclidean operator norm.
+
+\begin{theorem}\label{main}
+Let $1\le p\le2$, $1\le m\le n^2$ and set
+\[
+ a=\frac1p-\frac12,\qquad
+ \eta=1-\frac{m}{n^2},\qquad
+ M=\max\left\{m^{1-1/p},\frac{\sqrt m}{1+n^a\sqrt{\eta}}\right\}.
+\]
+Then
+\begin{equation}\label{bounds}
+ \frac13 M\le D_p(m,n)\le101 M .
+\end{equation}
+For $m\le n$ one has $D_p(m,n)=m^{1-1/p}$.
+For $p=2$ one has $D_2(m,n)=\sqrt m$ for every $m$.
+\end{theorem}
+
+Naor \cite[Conjecture~72, p.~40]{Naor} asked whether $m\ge\delta n^2$
+forces $D_p(m,n)\ge c(p,\delta)n$ for each $1\le p\le2$ and
+$0<\delta\le1$, with $c(p,\delta)>0$.
+For fixed $\delta<1$ in this range take $m=\lceil\delta n^2\rceil$.
+Then $m\ge n$ and $\eta\ge(1-\delta)/2$ for all sufficiently
+large $n$. Theorem~\ref{main} gives
+\[
+ D_p(m,n)\asymp_\delta n^{3/2-1/p},
+\]
+since $m^{1-1/p}=\sqrt m\,m^{-a}\le\sqrt m\,n^{-a}$.
+Thus $D_p(m,n)/n\to0$ for every fixed $p<2$.
+The conjectured lower bound holds for $\delta=1$ and for $p=2$.
+
+For $m\ge n^2/2$ the theorem gives
+\[
+ D_p(m,n)\asymp
+ \frac{n}{1+n^{1/p-3/2}\sqrt{n^2-m}},
+\]
+with universal constants. Indeed $m\ge n$ in this range, so the
+first term of $M$ is at most twice the second.
+In particular, within this range the distance is of order $n$ when
+$n^2-m\le n^{3-2/p}$, recovering the full-dimensional estimate
+recorded in \cite[(109)]{Naor}.
+
+There is also a consequence for the separation modulus.
+For $n\ge2$ and $m=\lfloor n^2/2\rfloor$
+the upper bound provides a linear embedding of $\ell_1^m$ into
+$S_p^n$ with distortion at most $C n^{3/2-1/p}$ for a universal $C$.
+Applying \cite[Lemma~67, (98)]{Naor} to the complete space
+$\ell_1^m$ and this embedding, and using
+$\SEP(\ell_1^m)\gtrsim m$ from \cite[(104)]{Naor}, we obtain
+\[
+ \SEP(S_p^n)\gtrsim \frac{m}{n^{3/2-1/p}}\asymp n^{1/2+1/p}.
+\]
+This recovers \cite[(108)]{Naor} by passing to a subspace.
+The proof of Theorem~\ref{main} below is independent of these
+separation results.
+
+\paragraph{Proof outline.}
+A rank-one matrix formed from two independent standard Gaussian
+vectors loses a fraction $\eta$ of its expected squared Frobenius
+norm under orthogonal projection onto $X$. Testing the inverse
+embedding on the projected matrix gives the second term of $M$
+near full dimension. For the upper bound in the range $m>n$
+and $\eta n\ge2$, we constrain each row to lie in the kernel of
+an independent Gaussian matrix. The key estimate bounds the sum of
+the row lengths by the trace norm times a constant of order
+$\eta^{-1/2}$. This controls the sum of the absolute values of the
+coordinates in orthonormal bases of the row spaces.
+Section~\ref{sec:explicit} gives a second construction, replacing
+the random kernels by eigenspaces of anticommuting involutions.
+
+\section{Lower bounds}
+
+Fix a linear injection $T\colon\ell_1^m\to S_p^n$ with
+$\n{T}=1$. Put $X=T(\R^m)$, $D=\n{T^{-1}}$ on $X$ and
+$A_i=Te_i$, so $\n{A_i}_F\le\n{A_i}_{S_p}\le1$.
+
+\subsection{Sums with random signs}
+For independent uniform signs $\varepsilon_i\in\{-1,1\}$ set
+$W=\sum_i\varepsilon_i A_i$. We have $\n{W}_{S_p}\ge m/D$ and
+\[
+ \E\n{W}_F^2=\sum_i\n{A_i}_F^2\le m,\qquad
+ \n{W}_{S_p}\le n^a\n{W}_F .
+\]
+Consequently
+\begin{equation}\label{euclidean}
+ D\ge\sqrt m\, n^{-a}.
+\end{equation}
+
+We also need $D\ge m^{1-1/p}$. Put $q=p/2$.
+For any positive semidefinite matrix $H$ and orthonormal basis
+$(v_j)$, concavity gives
+\begin{equation}\label{jensen}
+ \tr(H^q)\le\sum_j\ip{v_j}{Hv_j}^q.
+\end{equation}
+Indeed the diagonal entries are averages of the eigenvalues with
+a doubly stochastic matrix of weights given by squared entries of
+an orthogonal change of basis.
+Take an eigenbasis $(v_j)$ of $H=\sum_i A_i^{\mathsf T}A_i$.
+By \eqref{jensen} applied to $W^{\mathsf T}W$ and scalar concavity,
+\[
+ \E\n{W}_{S_p}^p
+ \le\sum_j(\E\n{Wv_j}_2^2)^q
+ =\sum_j\ip{v_j}{Hv_j}^q=\tr(H^q).
+\]
+Stack the $A_i$ vertically to form $C$. Then $C^{\mathsf T}C=H$,
+and $CC^{\mathsf T}$ has diagonal blocks $A_i A_i^{\mathsf T}$.
+Its positive eigenvalues agree with those of $H$ with multiplicity.
+Using an eigenbasis within each diagonal block in \eqref{jensen}
+yields
+\[
+ (m/D)^p\le\tr\big((CC^{\mathsf T})^q\big)
+ \le\sum_i\tr\big((A_i A_i^{\mathsf T})^q\big)
+ =\sum_i\n{A_i}_{S_p}^p\le m .
+\]
+This proves $D\ge m^{1-1/p}$.
+
+\subsection{Projection of a rank-one matrix}
+Let $P$ be the orthogonal projection onto $X$ for the Frobenius
+inner product. Represent the coordinate functionals of $T^{-1}$
+by $B_i\in X$ in this inner product.
+Then $1=\ip{B_i}{A_i}_F\le\n{B_i}_F$.
+
+Take independent standard Gaussian vectors $g,h\in\R^n$ and
+put $R=gh^{\mathsf T}/n$. Its entries have covariance
+$n^{-2}I_{n^2}$ after vectorization, so
+$\E\n{(I-P)R}_F^2=(n^2-m)/n^2=\eta$.
+Since $R$ has rank at most one,
+$\E\n{R}_{S_p}=\E(\n{g}_2\n{h}_2)/n\le1$. Thus
+\begin{equation}\label{project}
+ \E\n{PR}_{S_p}
+ \le\E\n{R}_{S_p}+n^a\E\n{(I-P)R}_F
+ \le1+n^a\sqrt\eta .
+\end{equation}
+For any real matrix $B$ of this size we have
+\[
+ \E|g^{\mathsf T}Bh|=\sqrt{2/\pi}\,\E\n{Bh}_2
+ \ge (2/\pi)\n{B}_F.
+\]
+The equality follows by conditioning on $h$. For $B\ne0$ let
+$\lambda_j$ be the squared singular values divided by $\n{B}_F^2$.
+By orthogonal invariance, $\n{Bh}_2/\n{B}_F$ has the law of
+$(\sum_j\lambda_j h_j^2)^{1/2}$, which dominates
+$\sum_j\lambda_j|h_j|$ by concavity of the square root.
+Since $PB_i=B_i$, it follows from \eqref{project} that
+\[
+ D(1+n^a\sqrt\eta)\ge \E\n{T^{-1}PR}_1
+ =\frac1n\sum_i\E|g^{\mathsf T}B_i h|\ge\frac{2m}{\pi n}.
+\]
+For $m\ge n^2/2$ this gives
+$D\ge(\sqrt2/\pi)\sqrt m/(1+n^a\sqrt\eta)$.
+For $m<n^2/2$, \eqref{euclidean} gives the latter bound even with
+$1/\sqrt2$ in place of $\sqrt2/\pi$, because $\sqrt\eta>1/\sqrt2$.
+This completes the lower bound in \eqref{bounds}.
+
+\section{Gaussian comparison}
+
+We prove the form of Gordon's Gaussian comparison principle
+\cite{Gordon} used below. We include the argument to specify the
+direction of comparison and allow a deterministic shift.
+
+\begin{lemma}\label{gordon}
+Let $U_{st},V_{st}$ be centered Gaussian arrays on a finite
+nonempty product $S\times T$. Suppose
+\[
+ \Cov(U_{st},U_{s't'})\ge\Cov(V_{st},V_{s't'})
+\]
+for all indices, with equality whenever $s=s'$. Then for every
+deterministic array $c$,
+\[
+ \E\min_s\max_t(U_{st}+c_{st})
+ \ \ge\ \E\min_s\max_t(V_{st}+c_{st}).
+\]
+\end{lemma}
+
+\begin{proof}
+We may take the arrays independent. For $\beta>0$ set
+\[
+ f_s(z)=\beta^{-1}\log\sum_t e^{\beta(z_{st}+c_{st})},\qquad
+ f(z)=-\beta^{-1}\log\sum_s e^{-\beta f_s(z)} .
+\]
+Let $w_s$ be the normalized weights proportional to
+$e^{-\beta f_s(z)}$ and $p_{st}$ the weights proportional to
+$e^{\beta(z_{st}+c_{st})}$ within row $s$.
+Then $\partial_{st}f=w_s p_{st}$. For $s\ne s'$ we have
+\[
+ \partial_{s't'}\partial_{st}f
+ =\beta w_s w_{s'}p_{st}p_{s't'}\ge0 .
+\]
+Write $Z(u)=\sqrt u\,U+\sqrt{1-u}\,V$. For $0<u<1$,
+differentiation and Gaussian integration by parts yield
+\[
+ \frac{d}{du}\E f(Z(u))
+ =\frac12\sum_{\alpha,\gamma}
+ \big(\Cov(U_\alpha,U_\gamma)-\Cov(V_\alpha,V_\gamma)\big)
+ \E\,\partial_\alpha\partial_\gamma f(Z(u)),
+\]
+where $\alpha,\gamma$ range over pairs of indices.
+Indeed, represent each array as a linear image of independent
+standard normals, then apply
+$\E[\xi h(\xi)]=\E h'(\xi)$ to each standard normal $\xi$
+in the differentiated expectation. This identity follows by
+integrating the Gaussian density by parts. The first two derivatives
+of $f$ are bounded for fixed $\beta$, justifying these operations.
+Each summand is nonnegative by the hypotheses and the mixed
+derivative formula. Continuity at the endpoints gives
+$\E f(U)\ge\E f(V)$. As $\beta$ tends to infinity the error in
+approximating the shifted minimum of maxima is bounded by
+$(\log|S|+\log|T|)/\beta$, which proves the assertion.
+\end{proof}
+
+\section{Gaussian constraints on the rows}
+
+For a real matrix $Y$ denote its rows by $x_i^{\mathsf T}$ and set
+$B(Y)=\sum_i\n{x_i}_2$.
+
+\begin{lemma}\label{rows}
+For $1\le l<n$ there exist $(n-l)$-dimensional subspaces
+$U_1,\ldots,U_n$ of $\R^n$ such that
+\begin{equation}\label{rowbound}
+ B(Y)\le 50\sqrt{n/l}\,\n{Y}_{S_1}
+ \qquad\text{whenever } x_i\in U_i\text{ for all }i.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $G_i$ be $l\times n$ matrices, $g_i$ scalars,
+$h_i\in\R^n$ and $k_i\in\R^l$, all with mutually independent
+standard Gaussian coordinates. Put $r_i=\n{x_i}_2$.
+Index the minimum by $Y$ in the trace norm unit ball and the maximum
+by tuples $b=(b_i)_{i=1}^n$ of unit vectors in $\R^l$.
+Consider the two processes
+\begin{align*}
+ U_{Y,b}&=\sum_i\big(\ip{G_i x_i}{b_i}+g_i r_i\big),\\
+ V_{Y,b}&=\sum_i\big(\ip{h_i}{x_i}+r_i\ip{k_i}{b_i}\big).
+\end{align*}
+For a second index $(Y',b')$ the covariance of the first process
+minus that of the second is
+\[
+ \sum_i\big(r_i r_i'-\ip{x_i}{x_i'}\big)
+           \big(1-\ip{b_i}{b_i'}\big)\ge0 .
+\]
+It is zero when $Y=Y'$. Thus Lemma~\ref{gordon} applies, with shift
+$-\mu B(Y)$ where $\mu=\E\n{k_1}_2$. To pass from finite index sets
+to these compact sets, take finite nets of mesh tending to zero.
+Continuity gives convergence of the extrema for each realization.
+All extrema are bounded in absolute value by a fixed constant
+depending on the dimensions times one plus the sum of the absolute
+Gaussian entries, so expectations converge as well.
+
+Maximizing over $b$ in the first process produces
+$\sum_i\n{G_i x_i}_2+\sum_i g_i r_i$.
+For fixed $G_i$, the expectation over $g_i$ of the minimum is at most
+the minimum of the expectations. Maximizing in the second process
+produces $\ip{H}{Y}_F+\sum_i r_i\n{k_i}_2$, where $H$ has rows
+$h_i^{\mathsf T}$. We obtain
+\begin{align}
+ &\E\min_{\n{Y}_{S_1}\le1}
+ \left(\sum_i\n{G_i x_i}_2-\mu B(Y)\right) \notag\\
+ &\quad\ge
+ \E\min_{\n{Y}_{S_1}\le1}
+ \left(\ip{H}{Y}_F+\sum_i r_i(\n{k_i}_2-\mu)\right) \notag\\
+ &\quad\ge -\E\n{H}_{\op}
+            -\left(n\,\operatorname{Var}(\n{k_1}_2)\right)^{1/2}.
+ \label{comparison}
+\end{align}
+Indeed, $|\ip{H}{Y}_F|\le\n{H}_{\op}\n{Y}_{S_1}$ by expanding a
+singular value decomposition of $Y$. The remaining term is bounded
+by Cauchy--Schwarz using $\sum_i r_i^2=\n{Y}_F^2\le1$.
+
+Here are elementary bounds for the right side of \eqref{comparison}.
+For $R=\n{k_1}_2$ the moments $\E R^2=l$ and $\E R^4=l(l+2)$
+follow by independence. H\"older's inequality gives
+$\E R^2\le(\E R)^{2/3}(\E R^4)^{1/3}$. It follows that
+\[
+ \mu\ge l/\sqrt{l+2}\ge\sqrt{l/3},\qquad
+ \operatorname{Var}(R)\le l-l^2/(l+2)\le2.
+\]
+For the unit sphere in $\R^n$ take a $1/2$-net $\mathcal N$ of size
+at most $5^n$. This follows by comparing volumes of disjoint open
+balls of radius $1/4$ around a maximal separated set with the ball
+of radius $5/4$. The supremum of a linear functional in absolute
+value on the sphere is at most twice its maximum in absolute value
+on the net. Applying this in both variables gives
+\[
+ \n{H}_{\op}\le4\max_{u,v\in\mathcal N}|u^{\mathsf T}Hv|.
+\]
+Each scalar is standard Gaussian. For $N$ standard Gaussian random
+variables, even dependent, the expected maximum of their absolute
+values is at most $\sqrt{2\log(2N)}$. Indeed, for $s>0$ bound the
+exponential of $s$ times the maximum by the sum of the exponentials
+for both signs, take expectations and apply Jensen's inequality.
+Minimizing $\log(2N)/s+s/2$ gives the bound.
+Thus $\E\n{H}_{\op}\le4\sqrt{2\log(2\cdot25^n)}\le12\sqrt n$.
+
+Negating \eqref{comparison} now gives
+\[
+ \E\max_{\n{Y}_{S_1}\le1}
+ \left(\mu B(Y)-\sum_i\n{G_i x_i}_2\right)\le14\sqrt n .
+\]
+The maximum is nonnegative by taking $Y=0$. With probability at
+least $1/2$ it is at most $28\sqrt n$. Each $G_i$ has rank $l$
+almost surely, since each successive row has a density and avoids
+the span of its predecessors. Fix such a realization and take
+$U_i=\ker G_i$. For rows in these kernels the sum of output lengths
+vanishes. Homogeneity and the lower bound on $\mu$ yield
+\eqref{rowbound} since $28\sqrt3<50$.
+\end{proof}
+
+\section{Embedding the coordinates}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+For $m\le n$ the diagonal embedding gives the $\ell_p$ norm
+of the coefficients, attaining the lower bound $m^{1-1/p}$.
+For any $m\le n^2$, placing the coefficients in distinct matrix
+entries gives distortion at most $\sqrt m$. Indeed matrix units
+have $S_p$ norm one, and the Frobenius norm of the resulting
+matrix is the Euclidean length of the coefficient vector.
+This proves the exact formula for $p=2$ by \eqref{euclidean}.
+
+Suppose $m>n$ and put $u=n^a\sqrt\eta$. If $\eta n<2$, then
+$u\le\sqrt2$ since $a\le1/2$, so the estimate $\sqrt m$ suffices.
+Otherwise set $k=\lceil m/n\rceil$ and $l=n-k$.
+Then $l\ge\eta n/2$ and $k\le2m/n$.
+Choose orthonormal coordinates on each of the $k$-dimensional
+spaces $U_i$ given by Lemma~\ref{rows}. Use any $m$ of the
+$nk$ coordinates and set all others to zero. This defines a
+linear injection $z\mapsto Y$ by filling each row in its chosen
+basis. Each coordinate vector maps to a rank-one matrix of
+Frobenius norm one, so $\n{Y}_{S_p}\le\n{z}_1$.
+By Cauchy--Schwarz within each row and \eqref{rowbound},
+\[
+ \n{z}_1
+ \le\sqrt{k}\, B(Y)
+ \le50\sqrt{kn/l}\,\n{Y}_{S_1}
+ \le50\sqrt{kn/l}\, n^{1-1/p}\n{Y}_{S_p}
+ \le\frac{100\sqrt m}{u}\n{Y}_{S_p}.
+\]
+Combining the two constructions gives
+$D_p(m,n)\le\sqrt m\min\{1,100/u\}\le101\sqrt m/(1+u)$
+in this case. This finishes the proof.
+\end{proof}
+
+\section{An explicit half-dimensional counterexample}\label{sec:explicit}
+
+The following construction gives a direct disproof of
+Conjecture~72 using only real linear algebra. It suffices to take
+$p=1$ and $\delta=1/2$. Our aim here is an explicit sequence of
+subspaces for which the distance divided by $n$ tends to zero.
+
+\begin{theorem}\label{explicit}
+Let $d$ be a positive integer, $n=2d\cdot 2^d$ and $m=n^2/2$.
+There is a linear map $T\colon\R^m\to S_1^n$ such that
+\begin{equation}\label{cliff-bounds}
+ \frac{2d^{1/4}}{n}\n{z}_1
+ \ \le\ \n{Tz}_{S_1}\ \le\ \sqrt{2}\,\n{z}_1
+ \qquad(z\in\R^m).
+\end{equation}
+In particular $X=T(\R^m)$ has dimension $m$ and
+$\BM(\ell_1^m,X)/n\le 1/(\sqrt{2}\,d^{1/4})\to0$
+as $d\to\infty$.
+\end{theorem}
+
+For an arbitrary matrix $Y$ with rows $x_i^{\mathsf T}$, the
+sum of the Euclidean lengths $\sum_i\n{x_i}_2$ is at most
+$\sqrt n\,\n{Y}_{S_1}$ by Cauchy--Schwarz. A rank-one matrix with
+identical rows attains equality. The construction below forces an
+improvement by a factor of $d^{1/4}$ while keeping half the degrees
+of freedom in each row.
+
+\subsection{A row estimate}
+
+Write $[d]=\{1,\ldots,d\}$.
+Suppose $d$ divides $n$ and $g$ assigns to each row index $i$
+a label $g(i)\in[d]$, with each label used $n/d$ times.
+
+\begin{lemma}\label{cliff-rows}
+Let $Q_1,\ldots,Q_d$ be real symmetric $n\times n$ matrices with
+$Q_j^2=I$ and $Q_jQ_k=-Q_kQ_j$ whenever $j\ne k$.
+If the rows $x_i^{\mathsf T}$ of $Y\in\R^{n\times n}$ satisfy
+$Q_{g(i)}x_i=x_i$, then
+\begin{equation}\label{cliff-rowbound}
+ \sum_i\n{x_i}_2\le \frac{\sqrt n}{d^{1/4}}\n{Y}_{S_1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every $v\in\R^n$ the vectors $Q_jv$ have length $\n{v}_2$
+and are pairwise orthogonal, since $Q_jQ_k$ is skew-symmetric
+for $j\ne k$. Bessel's inequality therefore gives
+\begin{equation}\label{cliff-bessel}
+ \sum_{j=1}^d\ip{u}{Q_jv}^2\le\n{u}_2^2\n{v}_2^2
+ \qquad(u,v\in\R^n).
+\end{equation}
+For $v=0$ both sides vanish.
+
+Take a real singular value decomposition $Y=U\Sigma V^{\mathsf T}$.
+Set $A=U\Sigma^{1/2}$ and $B=V\Sigma^{1/2}$. Thus
+\[
+ Y=AB^{\mathsf T},\qquad
+ \n{A}_F^2=\n{B}_F^2=\tr\Sigma=\n{Y}_{S_1}.
+\]
+Put $c_j=\n{B^{\mathsf T}Q_jB}_F$.
+Writing $b_h$ for the columns of $B$ and using \eqref{cliff-bessel} gives
+\begin{equation}\label{cliff-sumc}
+ \sum_{j=1}^d c_j^2
+ =\sum_{h,k}\sum_{j=1}^d\ip{b_h}{Q_jb_k}^2
+ \le\sum_{h,k}\n{b_h}_2^2\n{b_k}_2^2=\n{B}_F^4.
+\end{equation}
+If $a_i^{\mathsf T}$ is row $i$ of $A$, then $x_i=Ba_i$.
+The row constraint and Frobenius Cauchy--Schwarz give
+\[
+ \n{x_i}_2^2=\ip{x_i}{Q_{g(i)}x_i}
+ =a_i^{\mathsf T} B^{\mathsf T}Q_{g(i)}B a_i
+ \le c_{g(i)}\n{a_i a_i^{\mathsf T}}_F
+ =c_{g(i)}\n{a_i}_2^2 .
+\]
+By two applications of Cauchy--Schwarz and \eqref{cliff-sumc},
+\begin{align*}
+ \left(\sum_i\n{x_i}_2\right)^2
+ &\le \left(\sum_i c_{g(i)}\right)\left(\sum_i\n{a_i}_2^2\right)
+ =\frac nd\left(\sum_{j=1}^d c_j\right)\n{A}_F^2\\
+ &\le\frac{n}{\sqrt d}\n{B}_F^2\n{A}_F^2
+ =\frac{n}{\sqrt d}\n{Y}_{S_1}^2.
+\end{align*}
+Taking square roots proves \eqref{cliff-rowbound}.
+\end{proof}
+
+\subsection{Signed bit flips}
+
+\begin{proof}[Proof of Theorem~\ref{explicit}]
+Index rows and columns by
+$I=([d]\times\{0,1\})\times\{0,1\}^d$ and put $g((a,b),w)=a$.
+Set $J=[d]\times\{0,1\}^d$. Grouping the coordinates by the bit $b$
+identifies $\R^I$ isometrically with the Euclidean direct sum
+$\R^J\oplus\R^J$.
+
+Write $w^{(j)}$ for the word obtained by flipping bit $j$ of $w$.
+On the standard basis of $\R^J$ define
+\[
+ R_j e_{a,w}=(-1)^{\sum_{k<j} w_k}e_{a,w^{(j)}} .
+\]
+Each signed permutation $R_j$ squares to the identity because
+its sign is unchanged when bit $j$ is flipped. It is orthogonal
+and hence symmetric. For $j<k$, flipping bit $j$ reverses the sign
+in $R_k$, whereas flipping bit $k$ leaves the sign in $R_j$ unchanged.
+The underlying flips commute, so $R_jR_k=-R_kR_j$.
+Consequently the matrices
+\[
+ Q_j=\begin{pmatrix}0&R_j\\R_j&0\end{pmatrix}
+\]
+are symmetric involutions on $\R^I$ and anticommute in pairs.
+The vector $(u,R_ju)$ is fixed by $Q_j$ for each $u\in\R^J$.
+
+Use the pairs $(i,t)\in I\times J$ as the $m$ coordinates of $z$,
+and write $z_i=(z_{i,t})_{t\in J}$. Define $Tz$ by prescribing
+row $i$ to be $x_i^{\mathsf T}$, where
+\[
+ x_i=(z_i,R_{g(i)}z_i).
+\]
+Then $\n{x_i}_2=\sqrt{2}\,\n{z_i}_2$.
+The matrix $e_i x_i^{\mathsf T}$ has rank at most one and trace norm
+$\n{x_i}_2$. Summing over rows gives
+\[
+ \n{Tz}_{S_1}\le\sum_i\n{x_i}_2
+ =\sqrt{2}\sum_i\n{z_i}_2\le\sqrt{2}\,\n{z}_1 .
+\]
+Conversely, $Q_{g(i)}x_i=x_i$ and each label occurs exactly $n/d$
+times. Cauchy--Schwarz in each row and Lemma~\ref{cliff-rows} yield
+\[
+ \n{z}_1\le\sqrt{n/2}\sum_i\n{z_i}_2
+ =\frac{\sqrt{n}}{2}\sum_i\n{x_i}_2
+ \le \frac{n}{2d^{1/4}}\n{Tz}_{S_1}.
+\]
+This proves \eqref{cliff-bounds}.
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 project proves the counterexample in this
+section. It defines the trace norm using the eigenvalues of the Gram
+matrix and takes both operator norms on the respective closed unit
+balls. The declarations \texttt{Schatten.explicit\_section} and
+\texttt{Schatten.counterexample} establish the dimension, the distance
+bound and the failure of every positive uniform lower bound. In the
+formal proof one pairs the two halves of each row directly. In the
+notation of Lemma~\ref{cliff-rows}, write $B_0,B_1$ for the two row
+blocks of $B$. The corresponding weights
+$\widetilde c_j=\n{B_1^{\mathsf T}R_j B_0}_F$ satisfy
+\[
+ \sum_j\widetilde c_j^2
+ \le \n{B_1}_F^2\n{B_0}_F^2\le \tfrac14\n{B}_F^4 .
+\]
+Here Bessel's inequality applies to the $R_j$ themselves. Since
+$z_i=B_0a_i$ and $R_{g(i)}z_i=B_1a_i$, pairing the latter identity
+with $R_{g(i)}B_0a_i$ yields
+$\n{z_i}_2^2\le \widetilde c_{g(i)}\n{a_i}_2^2$.
+This gives exactly the bound in Theorem~\ref{explicit}.
+The optimal distortion formula in Theorem~\ref{main} is proved
+on paper only.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, drafted the
+manuscript and wrote the Lean code. No independent human peer review is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Gordon} Y.~Gordon, \emph{Some inequalities for Gaussian
+processes and applications}, Israel J. Math. \textbf{50} (1985),
+265--289. \href{https://doi.org/10.1007/BF02759761}{doi:10.1007/BF02759761}.
+\bibitem{Naor} A.~Naor,
+\emph{Extension, separation and isomorphic reverse isoperimetry},
+\href{https://arxiv.org/pdf/2112.11523v5\#page=40}{arXiv:2112.11523v5},
+pp.~38--40.
+\end{thebibliography}
+\end{document}
